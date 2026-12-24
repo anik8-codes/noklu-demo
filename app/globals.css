@@ -55,6 +55,9 @@ h2{font:400 clamp(58px,16vw,84px)/.84 var(--modak),cursive;letter-spacing:-.01em
 .w-m1{left:82%;top:150px}.w-m2{left:84%;top:50%}.w-m3{left:22%;top:97%}
 .w-d0{left:84%;top:70px}.w-d1{left:80%;top:150px}.w-d2{left:86%;top:60%}.w-d3{left:20%;top:98%}.w-f{left:50%;top:50%}
 
+/* an opened card is all text, so she drives behind the whole card */
+.card.open{position:relative;z-index:10}
+
 /* ---------- how it works ---------- */
 .how{padding:80px 20px 110px;position:relative}.how h2{color:var(--red)}.how ol{display:grid;gap:64px;margin-top:54px}
 .how li{position:relative;min-height:230px;display:flex;align-items:center}.how li:nth-child(even){justify-content:flex-end}
