@@ -20,29 +20,33 @@ export async function createAutoScene(canvas: HTMLCanvasElement, o: { disco: boo
   scene.add(key, rim, floor);
   const puffs = Array.from({ length: 7 }, (_, i) => { const m = new THREE.Mesh(new THREE.SphereGeometry(0.15, 14, 10), new THREE.MeshStandardMaterial({ color: '#fff3f7', transparent: true, roughness: 1 })); m.userData.o = i / 7; auto.root.add(m); return m; });
 
+  let pose: Pose | null = null;
   const ro = new ResizeObserver(() => {
     const w = canvas.clientWidth, h = canvas.clientHeight; if (!w || !h) return;
     r.setPixelRatio(Math.min(devicePixelRatio, 1.75)); r.setSize(w, h, false);
     cam.aspect = w / h; cam.updateProjectionMatrix();
+    if (pose) self.draw(performance.now(), pose); // resizing wipes the canvas, and reduced motion only draws once
   });
   ro.observe(canvas);
   const born = performance.now();
   let last = born, hop = 0;
-  return {
+  const self: AutoScene = {
     draw(now, p) {
+      pose = p;
       const dt = Math.min(0.05, Math.max(0, (now - last) / 1000)), t = o.calm ? 1 : (now - born) / 1000; last = now;
       hop = Math.max(0, hop - dt * 2.4);
       auto.root.rotation.y = p.heading;
       auto.tick(t, p.dist, o.calm ? 0 : 0.35 + Math.min(1, p.speed), o.calm ? 0 : Math.max(Math.min(1, p.speed * 1.6), hop > 0 ? 1 : 0), p.lean);
       auto.body.position.y += Math.sin(hop * Math.PI) * 0.4;
       auto.body.rotation.x += p.lean;
-      const pitch = 0.06 + p.tilt * 0.2, // low enough to see the friends under the roof
-        d = 15.5 / Math.min(1, cam.aspect);
-      cam.position.set(0, 1.85 + Math.sin(pitch) * d, Math.cos(pitch) * d); cam.lookAt(0, 1.85 - p.tilt * 0.15, 0);
+      const pitch = 0.06 + p.tilt * 0.2, // low enough to see both faces under the roof
+        d = 16 / Math.min(1, cam.aspect);
+      cam.position.set(0, 1.95 + Math.sin(pitch) * d, Math.cos(pitch) * d); cam.lookAt(0, 1.95 - p.tilt * 0.15, 0);
       puffs.forEach(m => { const a = (t * 0.8 + m.userData.o) % 1; m.position.set(-2 - a * 0.9, 0.45 + a * 0.55, 0.45 + Math.sin(m.userData.o * 20) * 0.15); m.scale.setScalar(0.35 + a * 1.2); (m.material as THREE.MeshStandardMaterial).opacity = o.calm ? 0 : (1 - a) * 0.75; });
       r.render(scene, cam);
     },
     setDisco: on => auto.setDisco(on), setName: n => auto.setName(n), hop: () => { hop = 1; },
     dispose: () => { ro.disconnect(); disposeAll(scene); env.dispose(); r.dispose(); r.forceContextLoss(); },
   };
+  return self;
 }
