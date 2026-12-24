@@ -93,7 +93,7 @@ export default function Yatra() {
     const io = new IntersectionObserver(([e]) => {
       if (!e.isIntersecting) return;
       io.disconnect();
-      if (window.matchMedia('(min-width: 1000px)').matches) setMode('full');
+      setMode('full');
       if (tripId.current === 0) drive(7); // replays the last leg the first time the map is seen
     }, { threshold: 0.5 });
     io.observe(el);
