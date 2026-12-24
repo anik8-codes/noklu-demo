@@ -69,7 +69,7 @@ export function MilestoneHit({ m, name, onClose, still = false }: { m: Milestone
   return (
     <div className="hitp">{!still && <Confetti />}
       <p className="hit-k">Milestone hit</p><p className="hit-n">{fmt(m.n)}</p>
-      {still ? <img className="hit-img" src="/render/auto-disco.webp" alt="" /> : <Gulaabo3D mode="party" disco name={mine ? name : ''} />}
+      {still ? <img className="hit-img" src="/render/auto-disco.webp" alt="" /> : <Gulaabo3D name={mine ? name : ''} />}
       <h2>{m.reward}!</h2>
       <p className="hit-t">{mine ? `You're buyer number 1,000, ${name}. So the auto has your name on it now.` : 'Everyone who pre-ordered made this happen.'}</p>
       <button className="btn" onClick={onClose}>{name ? 'Show my receipt' : 'Keep rolling'}</button>

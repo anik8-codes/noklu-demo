@@ -1,18 +1,19 @@
 'use client';
 import Link from 'next/link';
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { CITIES, DARE_IDEAS, DARES, DEMO_ORDER, FLAVOURS, LAST, MILESTONES, type Flavour, type FlavourId, type Milestone, type Order } from '@/lib/data';
+import { CITIES, DARE_IDEAS, DARES, DEMO_ORDER, FLAVOURS, LAST, MILESTONES, PRICE, type Flavour, type FlavourId, type Milestone, type Order } from '@/lib/data';
 import { honk, prefersCalm } from '@/lib/honk';
 import { useMotion } from '@/lib/useMotion';
 import DareBox, { type Creds, type DareState } from './DareBox';
 import DareWall from './DareWall';
 import Hero from './Hero';
-import Manifesto from './Manifesto';
+import HowItWorks from './HowItWorks';
 import { Cart, Dialog, MilestoneHit, Receipt, type Buyer } from './Overlays';
 import ProductCard from './ProductCard';
 import ProgressBar from './ProgressBar';
 import { NextStop, Stops } from './Route';
 import RouteMap, { type Trip } from './RouteMap';
+import Traveller from './Traveller';
 
 // Waits a beat, so a closing dialog has handed focus back before the page moves.
 const go = (id: string) => setTimeout(() => document.getElementById(id)?.scrollIntoView(), 60);
@@ -69,8 +70,9 @@ export default function Yatra() {
   const [event, setEvent] = useState<{ city: string; date: string }>();
   const [wall, setWall] = useState(DARES);
 
-  const root = useRef<HTMLDivElement>(null), heroScroll = useRef<((p: number) => void) | null>(null);
-  useMotion(root, heroScroll);
+  const root = useRef<HTMLDivElement>(null);
+  const [honks, setHonks] = useState(0);
+  useMotion(root);
 
   const disco = count >= 1000;
   const setQty = (q: number) => setQtyRaw(Math.max(0, Math.min(9, q)));
@@ -137,11 +139,24 @@ export default function Yatra() {
   return (
     <div className="site" id="top" ref={root}>
       <div className="bar-stick"><ProgressBar count={count} hit={hit} cart={qty} open={barOpen} from={0} onToggle={() => setBarOpen(o => !o)} onCart={() => setSheet('cart')} /></div>
+      <Traveller root={root} disco={disco} name={buyer} honks={honks} />
       <main>
-        <Hero disco={disco} buyer={buyer} scrollRef={heroScroll} />
-        <Manifesto />
+        <Hero disco={disco} honks={honks} onHonk={() => { honk(); setHonks(n => n + 1); }} />
 
-        <section className="s-map" id="map" aria-labelledby="h-map">
+        <section className="s-cards" id="jelly" aria-labelledby="h-jelly" data-road="#ee1860">
+          <i data-way=".34" data-way-sm=".3" className="way w-j1" /><i data-way=".4" className="way w-j2" /><i data-way=".4" className="way w-j3" />
+          <div className="head"><h2 id="h-jelly" className="rise"><span>Get the</span> <span>jelly</span></h2><p><b>One box, &#8377;{PRICE}.</b> Six pouches of jelly you drink, two of each flavour. Order from any card.</p></div>
+          <div className="cards">
+            {FLAVOURS.map(f => <ProductCard key={f.id} f={f} open={opened.includes(f.id)} qty={qty} soldOut={soldOut}
+              onFlip={() => setOpened(o => (o.includes(f.id) ? [] : [f.id]))}
+              onAdd={el => { if (!prefersCalm()) setFlyer({ f, from: el.getBoundingClientRect() }); setQty(1); }} onQty={setQty} onCart={() => setSheet('cart')} />)}
+          </div>
+        </section>
+
+        <HowItWorks count={count} order={order} dare={dare} onRewards={() => setBarOpen(true)} onDare={() => { if (dare === 'locked') setDare('verify'); go('dare'); }} />
+
+        <section className="s-map" id="map" aria-labelledby="h-map" data-road="#2b0415">
+          <i data-way=".3" className="way w-m1" /><i data-way=".3" className="way w-m2" /><i data-way=".3" className="way w-m3" />
           <div className="map-grid">
             <div className="head"><h2 id="h-map" className="rise"><span>Where&apos;s</span> <span>Gulaabo?</span></h2><p>{at === LAST ? 'She made it to Kanyakumari!' : <>Parked in <b>{CITIES[at].name}</b>, stop {at + 1} of {CITIES.length}</>}</p></div>
             <div className="map-box" id="map-box" ref={mapBox}><RouteMap at={at} mode={mode} sel={sel} trip={trip} onArrive={arrive} /></div>
@@ -157,24 +172,16 @@ export default function Yatra() {
           <Stops at={at} sel={sel} onPick={pickCity} />
         </section>
 
-        <section className="s-cards" id="jelly" aria-labelledby="h-jelly">
-          <div className="head"><h2 id="h-jelly" className="rise"><span>Sip it.</span> <span>Squish it.</span></h2><p>Jelly you drink from a pouch. Three flavours, and every box has them all.</p></div>
-          <div className="cards">
-            {FLAVOURS.map(f => <ProductCard key={f.id} f={f} open={opened.includes(f.id)} qty={qty} soldOut={soldOut}
-              onFlip={() => setOpened(o => (o.includes(f.id) ? [] : [f.id]))}
-              onAdd={el => { if (!prefersCalm()) setFlyer({ f, from: el.getBoundingClientRect() }); setQty(1); }} onQty={setQty} onCart={() => setSheet('cart')} />)}
-          </div>
-        </section>
-
-        <section className="s-dare" id="dare" aria-labelledby="h-dare">
+        <section className="s-dare" id="dare" aria-labelledby="h-dare" data-road="#a9dcff">
+          <i data-way=".28" data-way-sm=".36" className="way w-d0" /><i data-way=".5" data-way-sm=".4" className="way w-d1" /><i data-way=".4" className="way w-d2" /><i data-way=".4" className="way w-d3" />
           <div className="dare-grid">
-            <div className="head"><h2 id="h-dare" className="rise"><span>Dare</span> <span>the crew</span></h2><p>Order a box, and they have to answer to you.</p></div>
+            <div className="head"><h2 id="h-dare" className="rise"><span>Dare</span> <span>the crew</span></h2><p>Order a box, enter your order number, and set them one dare. The best ones really happen.</p></div>
             <div className="dare-col" aria-live="polite"><DareBox state={dare} text={text} creds={creds} event={event} focus onState={s => { if (s === 'write') setText(''); setDare(s); }} onVerify={verify} onSend={t => { setText(t); setDare('sent'); }} onSeeCity={seeCity} /></div>
           </div>
           <div className="wall-col" id="wall"><h2 className="wall-head rise"><span>Dares they said yes to</span></h2><DareWall dares={wall} /></div>
         </section>
       </main>
-      <footer className="foot">
+      <footer className="foot" data-road="#ff8db6"><i data-way=".6" data-way-sm=".62" className="way w-f" />
         <p className="foot-logo" aria-label="noklu">{[...'noklu'].map((l, i) => <span key={i} aria-hidden="true">{l}</span>)}</p>
         <div><p>A design concept with placeholder content, not NoKlu&apos;s official store.</p><Link href="/states">See every state side by side</Link></div>
       </footer>
