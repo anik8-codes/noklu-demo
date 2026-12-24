@@ -84,7 +84,7 @@ export default function Traveller({ root, disco, name, honks }: Props) {
     </svg>
     <div className="traveller"><div ref={box} className={`g3d ${state}`}>
       {state === 'still' && <img src={disco ? '/render/auto-disco.webp' : '/render/auto.webp'} alt="" />}
-      <canvas ref={canvas} role="img" aria-label="Gulaabo, the pink NoKlu auto, with three jelly pouches on her roof" />
+      <canvas ref={canvas} role="img" aria-label="Gulaabo, the pink NoKlu auto, with two friends on the back seat and three jelly pouches on her roof" />
     </div></div>
   </>;
 }

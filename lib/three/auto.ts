@@ -1,11 +1,10 @@
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
-import { canvasTexture, font } from './kit';
+import { ball, canvasTexture, font, paintMat, rod } from './kit';
 import { buildPouch } from './pouch';
+import { buildRiders } from './riders';
 
 type P = [number, number];
-const paintMat = (color: string, o: Partial<THREE.MeshPhysicalMaterialParameters> = {}) => new THREE.MeshPhysicalMaterial({ color, roughness: 0.36, clearcoat: 0.9, clearcoatRoughness: 0.14, ...o });
-
 /** Side profile with rounded corners, pushed out to a width with a soft bevel. */
 function slab(points: [number, number, number][], width: number, mat: THREE.Material, bevel = 0.07) {
   const s = new THREE.Shape(), n = points.length;
@@ -23,16 +22,6 @@ function slab(points: [number, number, number][], width: number, mat: THREE.Mate
   m.castShadow = m.receiveShadow = true;
   return m;
 }
-function rod(a: THREE.Vector3Tuple, b: THREE.Vector3Tuple, r: number, mat: THREE.Material) {
-  const A = new THREE.Vector3(...a), B = new THREE.Vector3(...b), d = B.clone().sub(A);
-  const m = new THREE.Mesh(new THREE.CapsuleGeometry(r, d.length(), 6, 14), mat);
-  m.position.copy(A).addScaledVector(d, 0.5);
-  m.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.normalize());
-  m.castShadow = true;
-  return m;
-}
-const ball = (x: number, y: number, z: number, r: number, mat: THREE.Material) => { const m = new THREE.Mesh(new THREE.SphereGeometry(r, 28, 20), mat); m.position.set(x, y, z); m.castShadow = true; return m; };
-
 function flower(c: CanvasRenderingContext2D, x: number, y: number, r: number, petal: string, core: string) {
   c.fillStyle = petal;
   for (let i = 0; i < 6; i++) { const a = (i * Math.PI) / 3; c.beginPath(); c.arc(x + Math.cos(a) * r, y + Math.sin(a) * r, r * 0.62, 0, 7); c.fill(); }
@@ -62,12 +51,12 @@ export function buildAuto() {
   body.add(slab([[-1.72, 0.42, 0.18], [-1.78, 1.24, 0.12], [-0.72, 1.24, 0.22], [-0.46, 0.62, 0.2], [0.1, 0.56, 0.1], [0.1, 0.4, 0.05]], 1.56, pink));
   body.add(slab([[-0.6, 0.4, 0.05], [-0.6, 0.58, 0.05], [1.0, 0.58, 0.05], [1.0, 0.4, 0.05]], 1.46, red, 0.05));
   body.add(slab([[0.74, 0.44, 0.1], [0.84, 1.3, 0.12], [1.16, 1.34, 0.2], [1.62, 0.82, 0.24], [1.6, 0.52, 0.12]], 1.16, pink, 0.13));
-  body.add(slab([[-1.8, 1.18, 0.06], [-1.86, 2.02, 0.3], [-1.6, 2.32, 0.34], [0.95, 2.32, 0.24], [1.28, 2.2, 0.1], [1.24, 2.02, 0.1], [-1.12, 2.04, 0.16], [-1.3, 1.18, 0.06]], 1.62, red, 0.1));
+  body.add(slab([[-1.8, 1.18, 0.06], [-1.86, 2.02, 0.3], [-1.6, 2.32, 0.34], [0.95, 2.32, 0.24], [1.28, 2.2, 0.1], [1.24, 2.02, 0.1], [-1.5, 2.04, 0.12], [-1.58, 1.18, 0.06]], 1.62, red, 0.1));
   body.add(slab([[-1.9, 0.4, 0.05], [-1.9, 0.55, 0.05], [-1.6, 0.55, 0.05], [-1.6, 0.4, 0.05]], 1.4, chrome, 0.05));
-  const back = new THREE.Mesh(new RoundedBoxGeometry(0.2, 0.62, 1.3, 5, 0.09), seat); back.position.set(-1.12, 1.5, 0); body.add(back);
+  const back = new THREE.Mesh(new RoundedBoxGeometry(0.2, 0.62, 1.3, 5, 0.09), seat); back.position.set(-1.42, 1.5, 0); body.add(back);
   const bench = new THREE.Mesh(new RoundedBoxGeometry(0.5, 0.2, 0.62, 5, 0.09), seat); bench.position.set(0.05, 0.92, 0); body.add(bench);
   body.add(rod([0.05, 0.6, 0], [0.05, 0.86, 0], 0.1, dark));
-  for (const z of [-0.56, 0.56]) { body.add(rod([1.0, 1.32, z], [0.84, 2.12, z], 0.04, cream)); body.add(rod([-0.6, 1.24, z * 1.25], [-0.6, 2.1, z * 1.25], 0.035, cream)); }
+  for (const z of [-0.56, 0.56]) { body.add(rod([1.0, 1.32, z], [0.84, 2.12, z], 0.04, cream)); body.add(rod([-0.35, 0.56, z * 1.25], [-0.35, 2.1, z * 1.25], 0.032, cream)); }
   body.add(rod([1.0, 1.35, -0.52], [1.0, 1.35, 0.52], 0.035, cream));
   const glass = new THREE.Mesh(new THREE.PlaneGeometry(1.08, 0.76), new THREE.MeshPhysicalMaterial({ color: '#dff4ff', transparent: true, opacity: 0.22, roughness: 0.03, clearcoat: 1, side: THREE.DoubleSide }));
   glass.position.set(0.93, 1.72, 0); glass.rotation.set(0, Math.PI / 2, 0); glass.rotateX(-0.2); body.add(glass);
@@ -106,6 +95,9 @@ export function buildAuto() {
   driver.add(torso, head);
   for (const z of [-1, 1]) driver.add(rod([0.12, 1.42, z * 0.22], [0.42, 1.28, z * 0.3], 0.06, shirt), rod([0.42, 1.28, z * 0.3], [0.72, 1.4, z * 0.27], 0.045, skin), rod([0.12, 1.02, z * 0.12], [0.5, 0.98, z * 0.14], 0.085, dark), rod([0.5, 0.98, z * 0.14], [0.56, 0.68, z * 0.14], 0.07, dark));
   body.add(rod([0.74, 1.4, -0.36], [0.74, 1.4, 0.36], 0.025, chrome), rod([0.86, 1.2, 0], [0.74, 1.4, 0], 0.04, dark));
+
+  // the two friends on the back seat
+  const riders = buildRiders(); body.add(riders.root);
 
   // roof: rack, pouches and name board
   for (const z of [-0.6, 0.6]) body.add(rod([-1.5, 2.46, z], [0.5, 2.46, z], 0.026, chrome));
@@ -149,13 +141,14 @@ export function buildAuto() {
     root, body, wheels, head, load, disco,
     setName(name: string) { signMat.map?.dispose(); signMat.map = signTexture(name); },
     setDisco(on: boolean) { disco.visible = on; beams.forEach(l => { l.intensity = on ? 9 : 0; }); },
-    /** dist: metres rolled. shake: 0 parked, 1 driving. */
-    tick(t: number, dist: number, shake: number) {
+    /** dist: metres rolled. shake: 0 parked, 1 driving. fun: 0 chatting, 1 arms in the air. lean: roll into the turn. */
+    tick(t: number, dist: number, shake: number, fun = 0, lean = 0) {
       wheels.forEach(w => { w.rotation.z = -dist / 0.39; });
       body.position.y = Math.sin(t * 13) * 0.012 * shake + Math.sin(t * 2.1) * 0.01;
       body.rotation.x = Math.sin(t * 9) * 0.006 * shake;
       head.rotation.set(0, Math.sin(t * 0.9) * 0.3, Math.sin(t * 3) * 0.04);
       load.forEach((p, i) => { p.rotation.z = [0.1, -0.02, -0.09][i] + Math.sin(t * 5 + i * 1.7) * 0.035 * (0.35 + shake); });
+      riders.tick(t, fun, lean);
       if (disco.visible) { mirror.rotation.y = t * 1.4; bulbs.forEach((b, i) => { (b.material as THREE.MeshStandardMaterial).emissiveIntensity = Math.sin(t * 7 + i * 1.6) > 0 ? 3 : 0.25; }); beams.forEach((l, i) => { l.position.x = Math.sin(t * 2 + i * 2.1) * 2; }); }
     },
   };

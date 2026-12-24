@@ -33,10 +33,11 @@ export async function createAutoScene(canvas: HTMLCanvasElement, o: { disco: boo
       const dt = Math.min(0.05, Math.max(0, (now - last) / 1000)), t = o.calm ? 1 : (now - born) / 1000; last = now;
       hop = Math.max(0, hop - dt * 2.4);
       auto.root.rotation.y = p.heading;
-      auto.tick(t, p.dist, o.calm ? 0 : 0.35 + Math.min(1, p.speed));
+      auto.tick(t, p.dist, o.calm ? 0 : 0.35 + Math.min(1, p.speed), o.calm ? 0 : Math.max(Math.min(1, p.speed * 1.6), hop > 0 ? 1 : 0), p.lean);
       auto.body.position.y += Math.sin(hop * Math.PI) * 0.4;
       auto.body.rotation.x += p.lean;
-      const pitch = 0.06 + p.tilt * 0.4, d = 15.5 / Math.min(1, cam.aspect);
+      const pitch = 0.06 + p.tilt * 0.2, // low enough to see the friends under the roof
+        d = 15.5 / Math.min(1, cam.aspect);
       cam.position.set(0, 1.85 + Math.sin(pitch) * d, Math.cos(pitch) * d); cam.lookAt(0, 1.85 - p.tilt * 0.15, 0);
       puffs.forEach(m => { const a = (t * 0.8 + m.userData.o) % 1; m.position.set(-2 - a * 0.9, 0.45 + a * 0.55, 0.45 + Math.sin(m.userData.o * 20) * 0.15); m.scale.setScalar(0.35 + a * 1.2); (m.material as THREE.MeshStandardMaterial).opacity = o.calm ? 0 : (1 - a) * 0.75; });
       r.render(scene, cam);

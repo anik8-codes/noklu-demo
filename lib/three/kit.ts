@@ -31,6 +31,17 @@ export function canvasTexture(w: number, h: number, draw: (c: CanvasRenderingCon
   t.anisotropy = 8;
   return t;
 }
+export const paintMat = (color: string, o: Partial<THREE.MeshPhysicalMaterialParameters> = {}) => new THREE.MeshPhysicalMaterial({ color, roughness: 0.36, clearcoat: 0.9, clearcoatRoughness: 0.14, ...o });
+
+export function rod(a: THREE.Vector3Tuple, b: THREE.Vector3Tuple, r: number, mat: THREE.Material) {
+  const A = new THREE.Vector3(...a), B = new THREE.Vector3(...b), d = B.clone().sub(A);
+  const m = new THREE.Mesh(new THREE.CapsuleGeometry(r, d.length(), 6, 14), mat);
+  m.position.copy(A).addScaledVector(d, 0.5);
+  m.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.normalize());
+  m.castShadow = true;
+  return m;
+}
+export const ball = (x: number, y: number, z: number, r: number, mat: THREE.Material) => { const m = new THREE.Mesh(new THREE.SphereGeometry(r, 28, 20), mat); m.position.set(x, y, z); m.castShadow = true; return m; };
 /** Free every geometry, material and texture under a scene. */
 export function disposeAll(root: THREE.Object3D) {
   root.traverse(o => {
