@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { CITIES, DARE_IDEAS, DARES, DEMO_ORDER, FLAVOURS, LAST, MILESTONES, PRICE, type Flavour, type FlavourId, type Milestone, type Order } from '@/lib/data';
 import { honk, prefersCalm } from '@/lib/honk';
 import { useMotion } from '@/lib/useMotion';
+import { useRails } from '@/lib/useRails';
 import DareBox, { type Creds, type DareState } from './DareBox';
 import DareWall from './DareWall';
 import Hero from './Hero';
@@ -73,6 +74,7 @@ export default function Yatra() {
   const root = useRef<HTMLDivElement>(null);
   const [honks, setHonks] = useState(0);
   useMotion(root);
+  useRails(root);
 
   const disco = count >= 1000;
   const setQty = (q: number) => setQtyRaw(Math.max(0, Math.min(9, q)));
@@ -146,14 +148,14 @@ export default function Yatra() {
         <section className="s-cards" id="jelly" aria-labelledby="h-jelly" data-road="#ee1860">
           <i data-way=".34" data-way-sm=".3" className="way w-j1" /><i data-way=".4" className="way w-j2" /><i data-way=".4" className="way w-j3" />
           <div className="head"><h2 id="h-jelly" className="rise"><span>Get the</span> <span>jelly</span></h2><p><b>One box, &#8377;{PRICE}.</b> Six pouches of jelly you drink, two of each flavour. Order from any card.</p></div>
-          <div className="cards">
-            {FLAVOURS.map(f => <ProductCard key={f.id} f={f} open={opened.includes(f.id)} qty={qty} soldOut={soldOut}
-              onFlip={() => setOpened(o => (o.includes(f.id) ? [] : [f.id]))}
-              onAdd={el => { if (!prefersCalm()) setFlyer({ f, from: el.getBoundingClientRect() }); setQty(1); }} onQty={setQty} onCart={() => setSheet('cart')} />)}
-          </div>
+          <div className="rail"><div>
+            <div className="cards">
+              {FLAVOURS.map(f => <ProductCard key={f.id} f={f} open={opened.includes(f.id)} qty={qty} soldOut={soldOut}
+                onFlip={() => setOpened(o => (o.includes(f.id) ? [] : [f.id]))}
+                onAdd={el => { if (!prefersCalm()) setFlyer({ f, from: el.getBoundingClientRect() }); setQty(1); }} onQty={setQty} onCart={() => setSheet('cart')} />)}
+            </div>
+          </div></div>
         </section>
-
-        <HowItWorks count={count} order={order} dare={dare} onRewards={() => setBarOpen(true)} onDare={() => { if (dare === 'locked') setDare('verify'); go('dare'); }} />
 
         <section className="s-map" id="map" aria-labelledby="h-map" data-road="#2b0415">
           <i data-way=".3" className="way w-m1" /><i data-way=".3" className="way w-m2" /><i data-way=".3" className="way w-m3" />
@@ -171,6 +173,8 @@ export default function Yatra() {
           <p className="city-line" aria-live="polite">{city ? <><b>{city.name}, {city.date}.</b> {city.line}</> : 'Pick a city to see what happens there.'}</p>
           <Stops at={at} sel={sel} onPick={pickCity} />
         </section>
+
+        <HowItWorks count={count} order={order} dare={dare} onRewards={() => setBarOpen(true)} onDare={() => { if (dare === 'locked') setDare('verify'); go('dare'); }} />
 
         <section className="s-dare" id="dare" aria-labelledby="h-dare" data-road="#a9dcff">
           <i data-way=".28" data-way-sm=".36" className="way w-d0" /><i data-way=".5" data-way-sm=".4" className="way w-d1" /><i data-way=".4" className="way w-d2" /><i data-way=".4" className="way w-d3" />

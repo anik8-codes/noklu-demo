@@ -7,6 +7,7 @@ const FILTERS = [['all', 'All'], ['event', 'Events'], ['milestone', 'Milestones'
 export default function DareWall({ dares }: { dares: Dare[] }) {
   const [filter, setFilter] = useState<(typeof FILTERS)[number][0]>('all');
   return <>
+    <div className="rail"><div>
     <div className="tabs" role="group" aria-label="Filter dares">{FILTERS.map(([k, label]) => <button key={k} aria-pressed={filter === k} onClick={() => setFilter(k)}>{label}</button>)}</div>
     <ul className="wall" tabIndex={0} aria-label="Accepted dares">
       {dares.map((d, i) => (filter === 'all' || d.tag === filter) && <li key={d.text} className={`plate p${i % 4} ${d.tag ?? ''} ${d.mine ? 'mine' : ''}`}>
@@ -14,5 +15,6 @@ export default function DareWall({ dares }: { dares: Dare[] }) {
         <footer><span>{d.by}, {d.city}</span>{d.tag ? <b>{d.tag === 'event' ? 'Now an event' : 'Now a milestone'}<small>{d.note}</small></b> : <em>Approved</em>}</footer>
       </li>)}
     </ul>
+    </div></div>
   </>;
 }

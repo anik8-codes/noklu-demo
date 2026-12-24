@@ -87,7 +87,9 @@ h2{font:400 clamp(58px,16vw,84px)/.84 var(--modak),cursive;letter-spacing:-.01em
 .stops b{font-weight:800;font-size:23px;letter-spacing:-.02em;white-space:nowrap}.stops time,.stops em{font-style:normal;font-size:15px}.stops .current button,.stops [aria-pressed=true]{color:#fff}.stops .nxt b,.stops [aria-pressed=true] b{color:var(--lemon)}.stops button:hover i{scale:1.4}
 
 /* ---------- products ---------- */
-.s-cards{background:var(--lemon);padding:80px 0 0;position:relative;border-radius:44px 44px 0 0}.s-cards h2{color:var(--hot)}
+.s-cards{background:var(--lemon);padding:80px 0 44px;position:relative;border-radius:44px 44px 0 0}.s-cards h2{color:var(--hot)}
+/* the map tucks up over the jelly section, so its rounded corners show lemon */
+.s-cards+.s-map{margin-top:-44px}
 .cards{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:34px 20px 70px;scroll-padding:0 20px;scrollbar-width:none}.cards::-webkit-scrollbar{display:none}
 .card{position:relative;flex:none;width:min(84vw,360px);height:680px;scroll-snap-align:start;border-radius:36px;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;transition:flex-grow .8s var(--ease),filter .5s}
 .card.pulp{background:radial-gradient(circle at 50% 45%,#ffb24d,#ff7a12 70%);--ink:#4d0713}.card.currant{background:radial-gradient(circle at 50% 45%,#6f8bff,#2440e0 70%);--ink:#fff}.card.lychee{background:radial-gradient(circle at 50% 45%,#ffc9dc,#ff7fae 70%);--ink:#7c0031}
@@ -102,6 +104,11 @@ h2{font:400 clamp(58px,16vw,84px)/.84 var(--modak),cursive;letter-spacing:-.01em
 .card:has(.in) .info{bottom:206px}.card.open:has(.in) .pack{bottom:432px}
 .taste{font-weight:800;font-size:21px;line-height:1.15;letter-spacing:-.015em;margin-bottom:14px}.meter{display:grid;grid-template-columns:58px 1fr;align-items:center;font-weight:700;font-size:15px;min-height:25px}.meter i{height:9px;border-radius:9px;background:color-mix(in srgb,var(--ink) 22%,transparent)}.meter u{display:block;height:100%;border-radius:9px;background:var(--ink);transform-origin:left;scale:0 1;transition:scale .9s .3s var(--ease)}.open .meter u{scale:1 1}.info dl{margin-top:12px;font-size:15px;line-height:1.3}.info dt{font-weight:800}.info dd{margin:0 0 7px}
 .card.sold{background:#cfc6c4;--ink:#2b0415}.sold .pack{filter:grayscale(1) opacity(.55)}.sold-tag{position:absolute;z-index:13;inset:43% -10px auto;text-align:center;background:var(--maroon);color:#fff;font:400 44px/1 var(--modak),cursive;padding:14px 0 8px;rotate:-5deg;pointer-events:none}.open .sold-tag{inset:27% -10px auto}
+
+/* a row that slides sideways as you scroll down (narrow screens, see useRails) */
+.rail.on>div{position:sticky}.rail.on .cards,.rail.on .wall{scroll-snap-type:none}
+.rail.on .cards{padding-top:12px;padding-bottom:12px}
+.rail.on .card{height:min(680px,calc(100svh - var(--bar) - 24px));min-height:500px}
 
 /* ---------- dares ---------- */
 .s-dare{position:relative;background:var(--blue);color:#fff;padding:90px 0 80px}.s-dare h2{color:var(--sky)}
@@ -169,7 +176,7 @@ dialog:not(.takeover){position:fixed;inset:auto 0 0;width:100%;max-height:94svh;
   & .s-map .head{grid-area:h}& .s-map h2{font-size:clamp(80px,7.6vw,122px)}& .map-box{grid-area:m;max-width:none;margin:-20px 0 0 -30px}& .map{max-height:calc(100svh - 200px)}
   & .map-side{grid-area:s;padding:54px 0 0}& .next h3{font-size:clamp(110px,11.5vw,184px);margin:14px 0 6px;line-height:.86;padding-top:.08em}& .next h3.l{font-size:clamp(70px,7vw,112px)}& .next h3.xl{font-size:clamp(62px,6vw,96px)}& .next>p:last-child{font-size:25px}& .next-k{font-size:21px}& .map-tools{justify-content:flex-start;gap:28px;margin-top:36px}
   & .city-line{max-width:1500px;margin:auto;padding:50px 48px 20px;font-size:23px;min-height:0}& .stops{padding:0 48px 10px}& .stops b{font-size:29px}& .stops button{padding-right:56px}
-  & .s-cards{padding-top:120px;border-radius:72px 72px 0 0}& .s-cards .head,& .dare-grid{max-width:1500px;margin:auto;padding:0 48px}& .s-cards .head{display:flex;justify-content:space-between;align-items:flex-end;gap:40px}& .s-cards .head p{max-width:24ch}
+  & .s-cards{padding-top:120px;padding-bottom:72px;border-radius:72px 72px 0 0}& .s-cards+.s-map{margin-top:-72px}& .s-cards .head,& .dare-grid{max-width:1500px;margin:auto;padding:0 48px}& .s-cards .head{display:flex;justify-content:space-between;align-items:flex-end;gap:40px}& .s-cards .head p{max-width:24ch}
   & .cards{gap:0;padding:64px 0 0;overflow:clip}
   & .card{flex:1 1 0;width:auto;height:max(690px,calc(100svh - 112px));border-radius:0}& .card.open{flex-grow:1.75}& .card:first-child{border-radius:72px 0 0 0}& .card:last-child{border-radius:0 72px 0 0}
   & .card header{padding:42px 40px 0}& .card h3{font-size:clamp(64px,6.1vw,104px)}& .card header p{font-size:21px}& .pack{inset:clamp(206px,16.6vw,280px) 0 104px}& .card footer{padding:0 28px 28px}& .buy{border-radius:32px;padding:13px 13px 13px 26px}& .price b{font-size:34px}& .price span{font-size:15px}
