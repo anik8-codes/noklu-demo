@@ -170,8 +170,10 @@ export default function Yatra() {
               </div>
             </div>
           </div>
-          <p className="city-line" aria-live="polite">{city ? <><b>{city.name}, {city.date}.</b> {city.line}</> : 'Pick a city to see what happens there.'}</p>
-          <Stops at={at} sel={sel} onPick={pickCity} />
+          <div className="rail"><div>
+            <p className="city-line" aria-live="polite">{city ? <><b>{city.name}, {city.date}.</b> {city.line}</> : 'Pick a city to see what happens there.'}</p>
+            <Stops at={at} sel={sel} onPick={pickCity} />
+          </div></div>
         </section>
 
         <HowItWorks count={count} order={order} dare={dare} onRewards={() => setBarOpen(true)} onDare={() => { if (dare === 'locked') setDare('verify'); go('dare'); }} />

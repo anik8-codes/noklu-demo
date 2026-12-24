@@ -81,7 +81,7 @@ h2{font:400 clamp(58px,16vw,84px)/.84 var(--modak),cursive;letter-spacing:-.01em
 .map-tools{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:24px}
 .seg-ctl,.tabs{display:inline-flex;background:#ffffff1c;border-radius:99px;padding:4px}.seg-ctl button,.tabs button{white-space:nowrap;min-height:44px;padding:0 15px;border-radius:99px;font-weight:700;transition:.25s}.seg-ctl [aria-pressed=true],.tabs [aria-pressed=true]{background:#fff;color:var(--maroon)}
 .city-line{padding:44px 20px 14px;font-size:18px;min-height:108px}.city-line b{color:var(--lemon)}
-.stops{display:flex;overflow-x:auto;scrollbar-width:none;padding:0 20px 8px}.stops::-webkit-scrollbar{display:none}
+.stops{display:flex;overflow-x:auto;scrollbar-width:none;padding:8px 20px}.stops::-webkit-scrollbar{display:none}
 .stops li{flex:none;position:relative}.stops li:before{content:"";position:absolute;top:10px;left:0;right:0;border-top:2px dotted #ffffff66}.stops .visited:before{border-top:3px solid var(--hot)}
 .stops button{display:grid;text-align:left;padding:32px 34px 10px 0;position:relative;color:#ffffffd0;transition:color .2s}.stops i{position:absolute;top:2px;left:0;width:18px;height:18px;border-radius:50%;background:var(--maroon);border:2px solid #fff;transition:scale .3s var(--spring)}.stops .visited i{background:var(--hot);border-color:var(--hot)}.stops .current i{background:var(--hot);box-shadow:0 0 0 7px #ee186055}.stops .nxt i{background:var(--lemon);border-color:var(--lemon)}
 .stops b{font-weight:800;font-size:23px;letter-spacing:-.02em;white-space:nowrap}.stops time,.stops em{font-style:normal;font-size:15px}.stops .current button,.stops [aria-pressed=true]{color:#fff}.stops .nxt b,.stops [aria-pressed=true] b{color:var(--lemon)}.stops button:hover i{scale:1.4}
@@ -106,7 +106,7 @@ h2{font:400 clamp(58px,16vw,84px)/.84 var(--modak),cursive;letter-spacing:-.01em
 .card.sold{background:#cfc6c4;--ink:#2b0415}.sold .pack{filter:grayscale(1) opacity(.55)}.sold-tag{position:absolute;z-index:13;inset:43% -10px auto;text-align:center;background:var(--maroon);color:#fff;font:400 44px/1 var(--modak),cursive;padding:14px 0 8px;rotate:-5deg;pointer-events:none}.open .sold-tag{inset:27% -10px auto}
 
 /* a row that slides sideways as you scroll down (narrow screens, see useRails) */
-.rail.on>div{position:sticky}.rail.on .cards,.rail.on .wall{scroll-snap-type:none}
+.rail.on>div{position:sticky;z-index:10}.rail.on .cards,.rail.on .wall,.rail.on .stops{scroll-snap-type:none}
 .rail.on .cards{padding-top:12px;padding-bottom:12px}
 .rail.on .card{height:min(680px,calc(100svh - var(--bar) - 24px));min-height:500px}
 
@@ -175,7 +175,7 @@ dialog:not(.takeover){position:fixed;inset:auto 0 0;width:100%;max-height:94svh;
   & .head{padding:0}& h2{font-size:clamp(100px,10.2vw,168px);line-height:.8}& .head p{font-size:23px;margin-top:22px}
   & .s-map .head{grid-area:h}& .s-map h2{font-size:clamp(80px,7.6vw,122px)}& .map-box{grid-area:m;max-width:none;margin:-20px 0 0 -30px}& .map{max-height:calc(100svh - 200px)}
   & .map-side{grid-area:s;padding:54px 0 0}& .next h3{font-size:clamp(110px,11.5vw,184px);margin:14px 0 6px;line-height:.86;padding-top:.08em}& .next h3.l{font-size:clamp(70px,7vw,112px)}& .next h3.xl{font-size:clamp(62px,6vw,96px)}& .next>p:last-child{font-size:25px}& .next-k{font-size:21px}& .map-tools{justify-content:flex-start;gap:28px;margin-top:36px}
-  & .city-line{max-width:1500px;margin:auto;padding:50px 48px 20px;font-size:23px;min-height:0}& .stops{padding:0 48px 10px}& .stops b{font-size:29px}& .stops button{padding-right:56px}
+  & .city-line{max-width:1500px;margin:auto;padding:50px 48px 20px;font-size:23px;min-height:0}& .stops{padding:8px 48px 10px}& .stops b{font-size:29px}& .stops button{padding-right:56px}
   & .s-cards{padding-top:120px;padding-bottom:72px;border-radius:72px 72px 0 0}& .s-cards+.s-map{margin-top:-72px}& .s-cards .head,& .dare-grid{max-width:1500px;margin:auto;padding:0 48px}& .s-cards .head{display:flex;justify-content:space-between;align-items:flex-end;gap:40px}& .s-cards .head p{max-width:24ch}
   & .cards{gap:0;padding:64px 0 0;overflow:clip}
   & .card{flex:1 1 0;width:auto;height:max(690px,calc(100svh - 112px));border-radius:0}& .card.open{flex-grow:1.75}& .card:first-child{border-radius:72px 0 0 0}& .card:last-child{border-radius:0 72px 0 0}

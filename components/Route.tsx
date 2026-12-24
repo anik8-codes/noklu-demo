@@ -19,6 +19,8 @@ export function Stops({ at, sel = null, onPick }: { at: number; sel?: number | n
   const list = useRef<HTMLUListElement>(null);
   const focus = sel ?? at;
   useEffect(() => {
+    // on narrow screens page scroll moves this row (see useRails), so it must not move itself
+    if (window.matchMedia('(max-width: 999px)').matches && !prefersCalm()) return;
     const ul = list.current, li = ul?.children[focus] as HTMLElement | undefined;
     if (ul && li) ul.scrollTo({ left: li.offsetLeft - ul.offsetLeft - (ul.clientWidth - li.clientWidth) / 2, behavior: prefersCalm() ? 'auto' : 'smooth' });
   }, [focus]);

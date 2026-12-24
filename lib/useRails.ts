@@ -10,7 +10,7 @@ export function useRails(root: RefObject<HTMLElement | null>) {
     if (prefersCalm()) return;
     const narrow = window.matchMedia('(max-width: 999px)');
     const stops = [...root.current!.querySelectorAll<HTMLElement>('.rail')].map(rail => {
-      const hold = rail.firstElementChild as HTMLElement, row = hold.querySelector<HTMLElement>('.cards, .wall')!;
+      const hold = rail.firstElementChild as HTMLElement, row = hold.querySelector<HTMLElement>('.cards, .wall, .stops')!;
       let top = 0, run = 0, set = 0;
       const start = () => rail.getBoundingClientRect().top + window.scrollY - top;
       const follow = () => {
